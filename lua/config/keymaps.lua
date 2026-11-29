@@ -8,3 +8,7 @@ vim.keymap.set({ "n", "v" }, "d", '"_d', {
 vim.keymap.set("n", "<leader>s;", function()
   Snacks.dashboard()
 end, { desc = "Open Dashboard" })
+
+-- Move macro recording to <leader>q and disable bare 'q'
+vim.keymap.set("n", "<leader>qm", "q", { desc = "Record macro" })
+vim.keymap.set("n", "q", "<Nop>", { desc = "Disable accidental macro recording" })
