@@ -4,3 +4,7 @@
 vim.keymap.set({ "n", "v" }, "d", '"_d', {
   desc = "Delete without yanking",
 })
+
+vim.keymap.set("n", "<leader>s;", function()
+  Snacks.dashboard()
+end, { desc = "Open Dashboard" })
