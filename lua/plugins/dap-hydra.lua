@@ -11,24 +11,27 @@ return {
       name = "Debug",
       mode = "n",
       body = "<leader>d,",
-      hint = [[
-         ^ ^Step^ ^ ^      ^ ^Debug
-         out _H_ ^ ^ _L_ into  _c_ continue
-         ^ ^ _J_ ^ ^       _<Esc>_ exit
-         ^ ^over
-      ]],
       config = {
         color = "pink",
         invoke_on_body = true,
         desc = "Debug Mode",
-        hint = { type = "window" },
+        hint = {
+          type = "window",
+          position = "bottom-right",
+          float_opts = { border = "rounded" },
+        },
       },
       heads = {
-        { "J", dap.step_over, { desc = "Step over" } },
-        { "L", dap.step_into, { desc = "Step into" } },
-        { "H", dap.step_out, { desc = "Step out" } },
-        { "c", dap.continue, { desc = "Continue" } },
-        { "<Esc>", nil, { exit = true, nowait = true, desc = "Exit debug mode" } },
+        { "H", dap.step_out, { desc = "out" } },
+        { "J", dap.step_over, { desc = "over" } },
+        { "K", dap.step_back, { desc = "back" } },
+        { "L", dap.step_into, { desc = "into" } },
+        { "t", dap.toggle_breakpoint, { desc = "toggle breakpoint" } },
+        { "T", dap.clear_breakpoints, { desc = "clear breakpoints" } },
+        { "c", dap.continue, { desc = "continue" } },
+        { "x", dap.terminate, { desc = "terminate" } },
+        { "r", dap.repl.open, { exit = true, desc = "open repl" } },
+        { "q", nil, { exit = true, nowait = true, desc = "exit" } },
       },
     })
   end,
